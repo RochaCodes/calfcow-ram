@@ -140,7 +140,7 @@ footer p{margin:0;opacity:.8;max-width:44em}
  </div>
  <div>
   <h2>Porque importa</h2>
-  <p>Na base de dados do projeto, 82% dos isolados bacterianos de vitelos eram multirresistentes, contra 36% nas vacas (322 isolados, 6 explorações).</p>
+  <p>Na base de dados do projeto, 82% dos isolados bacterianos de vitelos eram multirresistentes, contra 36% nas vacas (322 isolados, 6 explorações). Estes valores juntam os resultados resistentes e os intermédios; contando só os resistentes, são 68% contra 33%.</p>
   <p>O Calf&amp;Cow RAM é um sistema de vigilância da resistência antimicrobiana em vitelos e vacas leiteiras, que transforma dados de laboratório em decisões práticas na exploração.</p>
   <p class="note">Os vitelos analisados vêm de uma só exploração: é um sinal de alerta, não uma regra para todas as explorações.</p>
  </div>
@@ -159,7 +159,7 @@ var Q=[
 {s:"v",t:"Que percentagem dos vitelos adoece com diarreia ou pneumonia por ano?",o:[["Menos de 10%",0],["Entre 10% e 30%",1],["Mais de 30%",2],["Não sei",1]],a:"Descobrir porque adoecem tantos vitelos",w:"Registe todos os meses quantos adoecem e peça ao veterinário para avaliar colostro, higiene e ventilação. Muitos tratamentos nascem de problemas de maneio."},
 {s:"v",t:"O material dos vitelos (baldes, tetinas, botas) é só para vitelos e desinfetado depois de usar?",o:[["Sempre",0],["Às vezes",1],["Não",2]],a:"Usar material só dos vitelos e desinfetá-lo",w:"Lave e desinfete baldes e tetinas após cada utilização. Comece a rotina pelos vitelos mais novos e acabe nos doentes."},
 {s:"a",t:"Quem decide dar um antibiótico a um animal?",o:[["O veterinário, com prescrição",0],["Eu, com orientação do veterinário",1],["Eu, por iniciativa própria",2]],a:"Tratar só com prescrição do veterinário",w:"É o que a lei exige (Reg. (UE) 2019/6) e evita tratamentos desnecessários ou mal escolhidos. Combine com o veterinário um protocolo escrito para as doenças mais comuns."},
-{s:"a",t:"Antes de tratar, pede cultura e antibiograma?",o:[["Sempre ou quase sempre",0],["Às vezes",1],["Nunca",2]],a:"Pedir antibiograma antes de tratar",w:"Na base de dados do projeto Calf&Cow RAM (vitelos de uma exploração), só 14% das E. coli eram sensíveis à tetraciclina e 27% à ampicilina. Sem antibiograma o tratamento pode falhar."},
+{s:"a",t:"Antes de tratar, pede cultura e antibiograma?",o:[["Sempre ou quase sempre",0],["Às vezes",1],["Nunca",2]],a:"Pedir antibiograma antes de tratar",w:"Na base de dados do projeto Calf&Cow RAM, só 14% das E. coli não-ESBL dos vitelos (de uma exploração) eram sensíveis à tetraciclina e 27% à ampicilina; nas vacas, 66% e 67%. Sem antibiograma o tratamento pode falhar."},
 {s:"a",t:"Dá antibióticos a grupos de animais, ou a animais saudáveis, para prevenir doença?",o:[["Nunca",0],["Só em casos pontuais, com o veterinário",1],["Sim, como rotina",2]],a:"Parar os antibióticos de prevenção",w:"O Reg. (UE) 2019/6 (art. 107) não admite a prevenção de rotina em grupo. Trate o animal doente e previna com colostro, higiene e as vacinas indicadas pelo veterinário."},
 {s:"a",t:"No último ano usou enrofloxacina ou cefalosporinas de 3.ª/4.ª geração (antibióticos «críticos»)?",o:[["Nunca",0],["Só com antibiograma e prescrição",0],["Sem antibiograma",1],["Com frequência",2],["Não sei",1]],a:"Reservar os antibióticos críticos para casos sem alternativa",w:"São a categoria B da EMA e importam muito na medicina humana. Só com antibiograma e justificação do veterinário. Pergunte que produtos foram usados e porquê."},
 {s:"a",t:"Cumpre a dose, a duração e os períodos de espera (leite e carne) dos tratamentos?",o:[["Sempre",0],["Quase sempre",1],["Nem sempre",2]],a:"Cumprir dose, duração e períodos de espera",w:"Doses baixas ou tratamentos interrompidos favorecem resistências. Marque os animais tratados e anote a data em que termina o período de espera."},
@@ -176,7 +176,7 @@ var app=document.getElementById("app"),scope=null,steps=[SC],ans={},i=0;
 function build(){steps=[SC].concat(Q.filter(function(q){return q.s=="a"||scope=="ambos"||q.s==scope}))}
 function show(){
  var q=steps[i],n=steps.length,cur=ans[i];
- var h='<div class="top"><span class="tag">'+(i+1)+' de '+n+'</span>'+(i?'<button class="link" id="back">Voltar</button>':'')+'</div>';
+ var h='<div class="top"><span class="tag">'+(n>1?(i+1)+' de '+n:'Pergunta 1')+'</span>'+(i?'<button class="link" id="back">Voltar</button>':'')+'</div>';
  h+='<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+i+'"><i style="width:'+(i/n*100)+'%"></i></div>';
  h+='<div class="card"><h2>'+q.t+'</h2><div class="opts">';
  q.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'" aria-pressed="'+(cur===k)+'">'+o[0]+'</button>'});
